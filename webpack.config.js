@@ -18,15 +18,13 @@ const devConfig = {
     mode: 'development',
     module: {
         rules: [{
-            test: /\.(png|jpg)$/,
-            use: [{
-                loader: 'url-loader',
-                options: {
-                    limit: 8192,
-                    context: 'client',
-                    name: '[path][name].[ext]'
-                }
-            }]
+            test: /\.(jpg|png|gif|svg|ico|webp)$/,
+            type: 'asset/resource',
+            generator: {
+                filename: content => {
+                    return content.filename.replace('client/', '')
+                }          
+            },
         }, {
             test: /\.scss$/,
             use: [{
